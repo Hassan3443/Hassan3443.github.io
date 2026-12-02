@@ -101,21 +101,20 @@ h1 .w:nth-child(2) span{animation-delay:.12s;-webkit-text-stroke:3px var(--ink);
 .atlas .af .nn button:hover{background:var(--amber)}
 .atlas .af .nn button em{font-style:normal;color:var(--mut)}
 .atlas .cap{padding:6px 12px;border-top:2px solid var(--ink);background:var(--paper);font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);line-height:1.6}
-/* floating chips + orbit ring around the map panel (decoration only) */
+/* floating chips + orbit ring around the map panel (decoration only; class names are prefixed to avoid the site's own .fl reveal class) */
 .mapwrap{position:relative;width:min(100%,520px);margin:0 auto}
 .mapwrap .atlas{position:relative;z-index:2;width:100%}
-.orb{position:absolute;inset:-42px;border:2px dashed rgba(14,17,22,.32);border-radius:50%;z-index:0;animation:spin 170s linear infinite}
-.fl{position:absolute;inset:0;z-index:1;pointer-events:none}
-.fl span{position:absolute;display:inline-block;padding:5px 11px;border:3px solid var(--ink);border-radius:10px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:drift var(--d,28s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
-.fl span.m{background:var(--mint)}.fl span.a{background:var(--amber)}
+.decoorb{position:absolute;inset:-42px;border:2px dashed rgba(14,17,22,.32);border-radius:50%;z-index:0;animation:spin 170s linear infinite}
+.decochips{position:absolute;inset:0;z-index:1;pointer-events:none}
+.decochips span,.decoedge span{position:absolute;display:inline-block;padding:5px 11px;border:3px solid var(--ink);border-radius:10px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:drift var(--d,28s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.decochips span.m,.decoedge span.m{background:var(--mint)}
+.decochips span.a,.decoedge span.a{background:var(--amber)}
 @keyframes drift{from{transform:translate(0,0) rotate(var(--r0,-3deg))}to{transform:translate(var(--x,16px),var(--y,-20px)) rotate(var(--r1,3deg))}}
-.edge{position:absolute;inset:0;z-index:0;pointer-events:none;display:none}
-.edge span{position:absolute;display:inline-block;padding:5px 11px;border:3px solid var(--ink);border-radius:10px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:drift var(--d,28s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
-.edge span.m{background:var(--mint)}.edge span.a{background:var(--amber)}
-@media(min-width:1400px){.edge{display:block}}
-@media(max-width:1099px){.fl{display:none}}
-@media(max-width:700px){.orb{inset:-16px}}
-@media(prefers-reduced-motion:reduce){.orb{animation:none}.fl span,.edge span{animation:none;transform:rotate(var(--r0,-3deg))}}
+.decoedge{position:absolute;inset:0;z-index:0;pointer-events:none;display:none}
+@media(min-width:1400px){.decoedge{display:block}}
+@media(max-width:1099px){.decochips{display:none}}
+@media(max-width:700px){.decoorb{inset:-16px}}
+@media(prefers-reduced-motion:reduce){.decoorb{animation:none}.decochips span,.decoedge span{animation:none;transform:rotate(var(--r0,-3deg))}}
 /* baseline strip inside project cards */
 .bl{margin-top:10px;padding-top:9px;border-top:2px dashed rgba(14,17,22,.28)}
 .bl .r{position:relative;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:3px 6px;margin-bottom:3px;overflow:hidden;border-radius:4px}
@@ -265,7 +264,7 @@ footer{background:var(--ink);color:#aab2c0;padding:34px 0;font-family:'JetBrains
 <svg style="bottom:8%;left:24%;width:84px;--t:85s;--x:20px;--y:-34px;--r0:-6deg;--r1:6deg" viewBox="0 0 50 60"><path d="M42 8H10l20 22L10 52h32"/></svg>
 <svg class="py" style="bottom:5%;left:48%;width:76px;--t:68s;--x:-28px;--y:-24px;--r0:8deg;--r1:-6deg" viewBox="0 0 64 64"><path fill="#bfe3ff" d="M31 4C17 4 18 10 18 10v7h14v2H12S4 18 4 33s7 14 7 14h5v-7s-.3-8 8-8h13s7 .1 7-7V11S45 4 31 4z"/><path fill="#ffe08a" d="M33 60c14 0 13-6 13-6v-7H32v-2h20s8 1 8-14-7-14-7-14h-5v7s.3 8-8 8H27s-7-.1-7 7v11S19 60 33 60z"/></svg>
 </div>
-<div class="edge" aria-hidden="true">
+<div class="decoedge" aria-hidden="true">
  <span class="a" style="top:16%;left:10px;--d:31s;--x:14px;--y:-18px;--r0:-5deg;--r1:2deg;--dl:-4s">LightGBM</span>
  <span style="top:58%;left:6px;--d:27s;--x:16px;--y:14px;--r0:3deg;--r1:-2deg;--dl:-13s">Retrieval</span>
  <span class="m" style="top:24%;right:10px;--d:35s;--x:-14px;--y:16px;--r0:-3deg;--r1:3deg;--dl:-7s">Neural nets</span>
@@ -293,11 +292,11 @@ footer{background:var(--ink);color:#aab2c0;padding:34px 0;font-family:'JetBrains
    <div class="af" id="af" aria-live="polite"></div>
    <div class="cap">Position = classical MDS of cosine distances between TF-IDF vectors of the 14 descriptions. Low cosine values are expected: the descriptions share little wording. Axes scaled to fit. Neighbours ranked by cosine similarity of the TF-IDF vectors, not by distance on this map.</div>
   </div>
-   <div class="orb" aria-hidden="true"></div>
-   <div class="fl" aria-hidden="true">
-    <span class="m" style="top:-44px;left:26px;--d:26s;--x:12px;--y:-14px;--r0:-4deg;--r1:2deg;--dl:-3s">Python</span>
-    <span style="top:-46px;right:40px;--d:33s;--x:-12px;--y:-12px;--r0:2deg;--r1:-3deg;--dl:-9s">scikit-learn</span>
-    <span class="a" style="top:-44px;left:46%;--d:29s;--x:8px;--y:-16px;--r0:-2deg;--r1:3deg;--dl:-16s">SQL</span>
+   <div class="decoorb" aria-hidden="true"></div>
+   <div class="decochips" aria-hidden="true">
+    <span class="m" style="top:var(--ct,-44px);left:26px;--d:26s;--x:12px;--y:-10px;--r0:-4deg;--r1:2deg;--dl:-3s">Python</span>
+    <span style="top:var(--ct,-44px);right:40px;--d:33s;--x:-12px;--y:-9px;--r0:2deg;--r1:-3deg;--dl:-9s">scikit-learn</span>
+    <span class="a" style="top:var(--ct,-44px);left:46%;--d:29s;--x:8px;--y:-10px;--r0:-2deg;--r1:3deg;--dl:-16s">SQL</span>
    </div>
   </div>
  </div>
@@ -515,6 +514,32 @@ N.forEach(function(n){
 });
 sel(0);
 }catch(e){console.warn('atlas',e)}
+})();
+</script>
+
+<script>
+/* keep the floating chips in real empty space: above the panel if the gap under the nav allows it,
+   otherwise below the panel above the stats row, otherwise hide them. Re-runs on resize. */
+(function(){
+try{
+ var layer=document.querySelector('.decochips'),panel=document.querySelector('.atlas'),nav=document.querySelector('.nav');
+ if(!layer||!panel||!nav)return;
+ var stats=document.querySelector('.stats');
+ function place(){
+  if(matchMedia('(max-width:1099px)').matches){layer.style.display='none';return}
+  var pr=panel.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+  var ty=0;try{ty=new DOMMatrixReadOnly(getComputedStyle(panel).transform).m42||0}catch(e){}
+  var gapTop=pr.top-ty-nr.bottom;
+  var gapBot=stats?stats.getBoundingClientRect().top-pr.bottom:0;
+  if(gapTop>=54){layer.style.display='';layer.style.setProperty('--ct',(-(gapTop/2+16)).toFixed(0)+'px')}
+  else if(gapBot>=54){layer.style.display='';layer.style.setProperty('--ct',(pr.height+gapBot/2-16).toFixed(0)+'px')}
+  else{layer.style.display='none'}
+ }
+ place();
+ addEventListener('resize',place,{passive:true});
+ addEventListener('load',place);
+ setTimeout(place,1600);
+}catch(e){console.warn('chips',e)}
 })();
 </script>
 </body></html>
