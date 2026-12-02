@@ -101,20 +101,65 @@ h1 .w:nth-child(2) span{animation-delay:.12s;-webkit-text-stroke:3px var(--ink);
 .atlas .af .nn button:hover{background:var(--amber)}
 .atlas .af .nn button em{font-style:normal;color:var(--mut)}
 .atlas .cap{padding:6px 12px;border-top:2px solid var(--ink);background:var(--paper);font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);line-height:1.6}
-/* floating chips + orbit ring around the map panel (decoration only; class names are prefixed to avoid the site's own .fl reveal class) */
+/* ---- 3D depth cage around the project map panel (decoration only) ----
+   The panel is never put inside a 3D context: depth lives in two flat stages, one behind it and one
+   in front of it, so the map keeps exactly the geometry it had. No perspective can move a point or
+   make a dot read as nearer than it is. */
 .mapwrap{position:relative;width:min(100%,520px);margin:0 auto}
-.mapwrap .atlas{position:relative;z-index:2;width:100%}
-.decoorb{position:absolute;inset:-42px;border:2px dashed rgba(14,17,22,.32);border-radius:50%;z-index:0;animation:spin 170s linear infinite}
-.decochips{position:absolute;inset:0;z-index:1;pointer-events:none}
-.decochips span,.decoedge span{position:absolute;display:inline-block;padding:5px 11px;border:3px solid var(--ink);border-radius:10px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:drift var(--d,28s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
-.decochips span.m,.decoedge span.m{background:var(--mint)}
-.decochips span.a,.decoedge span.a{background:var(--amber)}
-@keyframes drift{from{transform:translate(0,0) rotate(var(--r0,-3deg))}to{transform:translate(var(--x,16px),var(--y,-20px)) rotate(var(--r1,3deg))}}
-.decoedge{position:absolute;inset:0;z-index:0;pointer-events:none;display:none}
+.mapwrap .atlas{position:relative;z-index:2;width:100%;box-shadow:6px 6px 0 var(--ink),11px 11px 0 rgba(14,17,22,.26),16px 16px 0 rgba(14,17,22,.11)}
+.decoback,.decofront{position:absolute;inset:0;pointer-events:none;perspective:900px;perspective-origin:50% 50%}
+.decoback{z-index:1}
+.decofront{z-index:3}
+
+/* two dashed rings laid into depth, crossing each other, both behind the panel so the card cuts them */
+.d3ring{position:absolute;border:2px dashed rgba(14,17,22,.34);border-radius:50%;animation:d3spin var(--sp,180s) linear infinite}
+.d3ring.a{inset:-30px -53px -30px -15px}
+.d3ring.b{inset:-46px -35px -46px -73px;border-color:rgba(14,17,22,.26);animation-direction:reverse}
+@keyframes d3spin{
+ from{transform:translateZ(var(--z,-120px)) rotateX(var(--rx,5deg)) rotateY(var(--ry,17deg)) rotateZ(0deg)}
+ to{transform:translateZ(var(--z,-120px)) rotateX(var(--rx,5deg)) rotateY(var(--ry,17deg)) rotateZ(360deg)}
+}
+
+/* four corner brackets standing off the card in depth, like a frame around it */
+.d3br{position:absolute;width:34px;height:34px;border:4px solid var(--ink);opacity:.8}
+.d3br.tl{top:-22px;left:-22px;border-right:0;border-bottom:0;border-radius:5px 0 0 0;transform:translateZ(26px) rotateY(24deg) rotateX(-9deg)}
+.d3br.tr{top:-22px;right:-22px;border-left:0;border-bottom:0;border-radius:0 5px 0 0;transform:translateZ(26px) rotateY(-24deg) rotateX(-9deg)}
+.d3br.bl{bottom:-22px;left:-22px;border-right:0;border-top:0;border-radius:0 0 0 5px;transform:translateZ(26px) rotateY(24deg) rotateX(9deg)}
+.d3br.br{bottom:-22px;right:-22px;border-left:0;border-top:0;border-radius:0 0 5px 0;transform:translateZ(26px) rotateY(-24deg) rotateX(9deg)}
+
+/* sticker chips: each one sits at its own depth and turns slowly in that depth */
+.decofront span,.decoedge span{position:absolute;display:inline-block;padding:5px 11px;border:3px solid var(--ink);border-radius:10px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:drift3 var(--d,28s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.decofront span.m,.decoedge span.m{background:var(--mint)}
+.decofront span.a,.decoedge span.a{background:var(--amber)}
+@keyframes drift3{
+ from{transform:translate3d(0,0,var(--z0,-14px)) rotateY(var(--ry0,20deg)) rotate(var(--r0,-3deg))}
+ to{transform:translate3d(var(--x,16px),var(--y,-20px),var(--z1,22px)) rotateY(var(--ry1,-20deg)) rotate(var(--r1,3deg))}
+}
+
+/* the two chips that ride around the card: one in front of its edge, one sliding behind it */
+.d3orb{position:absolute;display:inline-block;padding:5px 11px;border:3px solid var(--ink);border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.d3orb.near{left:calc(100% - 37px);top:52%;background:var(--white);box-shadow:8px 8px 0 var(--ink);animation:d3near 23s ease-in-out infinite alternate}
+@keyframes d3near{
+ from{transform:translate3d(0,0,150px) rotateY(-26deg)}
+ to{transform:translate3d(-3px,-74px,150px) rotateY(-26deg)}
+}
+.d3orb.far{left:7%;bottom:-82px;background:var(--amber);box-shadow:2px 2px 0 rgba(14,17,22,.85);filter:blur(.4px);opacity:.94;animation:d3far 27s ease-in-out infinite alternate}
+@keyframes d3far{
+ from{transform:translate3d(0,0,-92px) rotateY(22deg)}
+ to{transform:translate3d(300px,4px,-92px) rotateY(22deg)}
+}
+
+/* chips out at the hero edges, on the same depth stage */
+.decoedge{position:absolute;inset:0;z-index:0;pointer-events:none;display:none;perspective:1100px;perspective-origin:50% 40%}
 @media(min-width:1400px){.decoedge{display:block}}
-@media(max-width:1099px){.decochips{display:none}}
-@media(max-width:700px){.decoorb{inset:-16px}}
-@media(prefers-reduced-motion:reduce){.decoorb{animation:none}.decochips span,.decoedge span{animation:none;transform:rotate(var(--r0,-3deg))}}
+@media(max-width:1099px){.decofront{display:none}}
+@media(max-width:700px){.d3ring.a{inset:-18px -20px}.d3ring.b{inset:-26px -32px}.d3br{width:18px;height:18px;top:-13px;left:-13px}.d3br.tr,.d3br.br{left:auto;right:-13px}.d3br.bl,.d3br.br{top:auto;bottom:-13px}}
+@media(prefers-reduced-motion:reduce){
+ .d3ring,.decofront span,.decoedge span,.d3orb{animation:none!important}
+ .decofront span,.decoedge span{transform:rotate(var(--r0,-3deg))}
+ .d3orb.near{transform:translate3d(0,0,150px) rotateY(-26deg)}
+ .d3orb.far{transform:translate3d(150px,0,-92px) rotateY(22deg)}
+}
 /* baseline strip inside project cards */
 .bl{margin-top:10px;padding-top:9px;border-top:2px dashed rgba(14,17,22,.28)}
 .bl .r{position:relative;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:3px 6px;margin-bottom:3px;overflow:hidden;border-radius:4px}
@@ -292,11 +337,17 @@ footer{background:var(--ink);color:#aab2c0;padding:34px 0;font-family:'JetBrains
    <div class="af" id="af" aria-live="polite"></div>
    <div class="cap">Position = classical MDS of cosine distances between TF-IDF vectors of the 14 descriptions. Low cosine values are expected: the descriptions share little wording. Axes scaled to fit. Neighbours ranked by cosine similarity of the TF-IDF vectors, not by distance on this map.</div>
   </div>
-   <div class="decoorb" aria-hidden="true"></div>
-   <div class="decochips" aria-hidden="true">
-    <span class="m" style="top:var(--ct,-44px);left:26px;--d:26s;--x:12px;--y:-10px;--r0:-4deg;--r1:2deg;--dl:-3s">Python</span>
-    <span style="top:var(--ct,-44px);right:40px;--d:33s;--x:-12px;--y:-9px;--r0:2deg;--r1:-3deg;--dl:-9s">scikit-learn</span>
-    <span class="a" style="top:var(--ct,-44px);left:46%;--d:29s;--x:8px;--y:-10px;--r0:-2deg;--r1:3deg;--dl:-16s">SQL</span>
+   <div class="decoback" aria-hidden="true">
+    <div class="d3ring a" style="--z:-52px;--rx:5deg;--ry:15deg;--sp:180s"></div>
+    <div class="d3ring b" style="--z:-96px;--rx:-5deg;--ry:-19deg;--sp:250s"></div>
+    <i class="d3br tl"></i><i class="d3br tr"></i><i class="d3br bl"></i><i class="d3br br"></i>
+    <span class="d3orb far">TF-IDF</span>
+   </div>
+   <div class="decofront" aria-hidden="true">
+    <span class="m" style="top:var(--ct,-44px);left:26px;--d:26s;--x:12px;--y:-10px;--z0:-20px;--z1:20px;--ry0:24deg;--ry1:-22deg;--r0:-4deg;--r1:2deg;--dl:-3s">Python</span>
+    <span style="top:var(--ct,-44px);right:40px;--d:33s;--x:-12px;--y:-9px;--z0:20px;--z1:-20px;--ry0:-24deg;--ry1:22deg;--r0:2deg;--r1:-3deg;--dl:-9s">scikit-learn</span>
+    <span class="a" style="top:var(--ct,-44px);left:46%;--d:29s;--x:8px;--y:-10px;--z0:-16px;--z1:22px;--ry0:22deg;--ry1:-22deg;--r0:-2deg;--r1:3deg;--dl:-16s">SQL</span>
+    <span class="d3orb near">BM25</span>
    </div>
   </div>
  </div>
@@ -522,7 +573,7 @@ sel(0);
    otherwise below the panel above the stats row, otherwise hide them. Re-runs on resize. */
 (function(){
 try{
- var layer=document.querySelector('.decochips'),panel=document.querySelector('.atlas'),nav=document.querySelector('.nav');
+ var layer=document.querySelector('.decofront'),panel=document.querySelector('.atlas'),nav=document.querySelector('.nav');
  if(!layer||!panel||!nav)return;
  var stats=document.querySelector('.stats');
  function place(){
@@ -531,7 +582,9 @@ try{
   var ty=0;try{ty=new DOMMatrixReadOnly(getComputedStyle(panel).transform).m42||0}catch(e){}
   var gapTop=pr.top-ty-nr.bottom;
   var gapBot=stats?stats.getBoundingClientRect().top-pr.bottom:0;
-  if(gapTop>=54){layer.style.display='';layer.style.setProperty('--ct',(-(gapTop/2+16)).toFixed(0)+'px')}
+  if(gapTop>=54){layer.style.display='';var ct=-(gapTop/2+4);layer.style.setProperty('--ct',ct.toFixed(0)+'px');
+   var ch=[].slice.call(layer.querySelectorAll('span')),mt=1e9;for(var k=0;k<ch.length;k++){var b=ch[k].getBoundingClientRect();if(b.width&&b.top<mt)mt=b.top}
+   if(mt<1e9&&mt<nr.bottom+7){layer.style.setProperty('--ct',(ct+(nr.bottom+7-mt)).toFixed(0)+'px')}}
   else if(gapBot>=54){layer.style.display='';layer.style.setProperty('--ct',(pr.height+gapBot/2-16).toFixed(0)+'px')}
   else{layer.style.display='none'}
  }
