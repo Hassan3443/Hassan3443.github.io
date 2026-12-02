@@ -101,6 +101,19 @@ h1 .w:nth-child(2) span{animation-delay:.12s;-webkit-text-stroke:3px var(--ink);
 .atlas .af .nn button:hover{background:var(--amber)}
 .atlas .af .nn button em{font-style:normal;color:var(--mut)}
 .atlas .cap{padding:6px 12px;border-top:2px solid var(--ink);background:var(--paper);font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);line-height:1.6}
+/* floating chips + orbit ring around the map panel (decoration only) */
+.mapwrap{position:relative;width:min(100%,520px);margin:0 auto}
+.mapwrap .atlas{position:relative;z-index:2;width:100%}
+.orb{position:absolute;inset:-42px;border:2px dashed rgba(14,17,22,.32);border-radius:50%;z-index:0;animation:spin 170s linear infinite}
+.fl{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fl span{position:absolute;display:inline-block;padding:5px 11px;border:3px solid var(--ink);border-radius:10px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:drift var(--d,28s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.fl span.m{background:var(--mint)}.fl span.a{background:var(--amber)}
+@keyframes drift{from{transform:translate(0,0) rotate(var(--r0,-3deg))}to{transform:translate(var(--x,16px),var(--y,-20px)) rotate(var(--r1,3deg))}}
+.edge{position:absolute;inset:0;z-index:0;pointer-events:none;display:none}
+.edge span{position:absolute;display:inline-block;padding:5px 11px;border:3px solid var(--ink);border-radius:10px;background:var(--white);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:drift var(--d,28s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.edge span.m{background:var(--mint)}.edge span.a{background:var(--amber)}
+@media(min-width:1400px){.edge{display:block}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}.fl span,.edge span{animation:none;transform:rotate(var(--r0,-3deg))}}
 /* baseline strip inside project cards */
 .bl{margin-top:10px;padding-top:9px;border-top:2px dashed rgba(14,17,22,.28)}
 .bl .r{position:relative;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:3px 6px;margin-bottom:3px;overflow:hidden;border-radius:4px}
@@ -204,7 +217,7 @@ h2 em{font-style:normal;background:linear-gradient(var(--mint),var(--mint)) 0 88
 footer{background:var(--ink);color:#aab2c0;padding:34px 0;font-family:'JetBrains Mono';font-size:13px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 /* bg shapes (kept, recoloured) */
 .bgfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.bgfx svg{position:absolute;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.14;animation:fl var(--t,70s) ease-in-out infinite alternate}
+.bgfx svg{position:absolute;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.2;animation:fl var(--t,70s) ease-in-out infinite alternate}
 .bgfx svg.py{opacity:.5}.bgfx svg.py path{stroke:none}
 @keyframes fl{from{transform:translate(0,0) rotate(var(--r0,0deg))}to{transform:translate(calc(var(--x,24px)*3),calc(var(--y,-36px)*3)) rotate(var(--r1,6deg))}}
 .hero .wrap{z-index:2}
@@ -250,6 +263,12 @@ footer{background:var(--ink);color:#aab2c0;padding:34px 0;font-family:'JetBrains
 <svg style="bottom:8%;left:24%;width:84px;--t:85s;--x:20px;--y:-34px;--r0:-6deg;--r1:6deg" viewBox="0 0 50 60"><path d="M42 8H10l20 22L10 52h32"/></svg>
 <svg class="py" style="bottom:5%;left:48%;width:76px;--t:68s;--x:-28px;--y:-24px;--r0:8deg;--r1:-6deg" viewBox="0 0 64 64"><path fill="#bfe3ff" d="M31 4C17 4 18 10 18 10v7h14v2H12S4 18 4 33s7 14 7 14h5v-7s-.3-8 8-8h13s7 .1 7-7V11S45 4 31 4z"/><path fill="#ffe08a" d="M33 60c14 0 13-6 13-6v-7H32v-2h20s8 1 8-14-7-14-7-14h-5v7s.3 8-8 8H27s-7-.1-7 7v11S19 60 33 60z"/></svg>
 </div>
+<div class="edge" aria-hidden="true">
+ <span class="a" style="top:16%;left:10px;--d:31s;--x:14px;--y:-18px;--r0:-5deg;--r1:2deg;--dl:-4s">LightGBM</span>
+ <span style="top:58%;left:6px;--d:27s;--x:16px;--y:14px;--r0:3deg;--r1:-2deg;--dl:-13s">Retrieval</span>
+ <span class="m" style="top:24%;right:10px;--d:35s;--x:-14px;--y:16px;--r0:-3deg;--r1:3deg;--dl:-7s">Neural nets</span>
+ <span style="top:66%;right:6px;--d:24s;--x:-10px;--y:-16px;--r0:2deg;--r1:-3deg;--dl:-19s">Pandas</span>
+</div>
 
 <div class="wrap">
  <div class="hgrid">
@@ -260,7 +279,8 @@ footer{background:var(--ink);color:#aab2c0;padding:34px 0;font-family:'JetBrains
    <p class="lead">Computer science student at Capital University, Faculty of Computers and Artificial Intelligence, in Cairo. I build machine learning models and retrieval systems, test them against honest baselines, and ship them as working demos.</p>
    <div class="btns"><a class="btn p" href="#projects">See my work</a><a class="btn" href="cv.html">View CV</a><a class="btn" href="https://github.com/Hassan3443" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/hassan1000" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   </div>
-  <div class="atlas" id="atlas">
+  <div class="mapwrap">
+   <div class="atlas" id="atlas">
    <div class="ah"><span>Project map</span><span class="cnt">14 points</span>
     <span class="lg"><span><i style="background:var(--mint)"></i>ml</span><span><i style="background:var(--amber)"></i>analysis</span><span><i style="background:var(--violet)"></i>web</span></span>
    </div>
@@ -270,6 +290,13 @@ footer{background:var(--ink);color:#aab2c0;padding:34px 0;font-family:'JetBrains
    </svg>
    <div class="af" id="af" aria-live="polite"></div>
    <div class="cap">Position = classical MDS of cosine distances between TF-IDF vectors of the 14 descriptions. Low cosine values are expected: the descriptions share little wording. Axes scaled to fit. Neighbours ranked by cosine similarity of the TF-IDF vectors, not by distance on this map.</div>
+  </div>
+   <div class="orb" aria-hidden="true"></div>
+   <div class="fl" aria-hidden="true">
+    <span class="m" style="top:-44px;left:26px;--d:26s;--x:12px;--y:-14px;--r0:-4deg;--r1:2deg;--dl:-3s">Python</span>
+    <span style="top:-46px;right:40px;--d:33s;--x:-12px;--y:-12px;--r0:2deg;--r1:-3deg;--dl:-9s">scikit-learn</span>
+    <span class="a" style="top:-44px;left:46%;--d:29s;--x:8px;--y:-16px;--r0:-2deg;--r1:3deg;--dl:-16s">SQL</span>
+   </div>
   </div>
  </div>
  <div class="stats">
