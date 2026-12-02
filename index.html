@@ -68,25 +68,43 @@ h1 .w:nth-child(2) span{animation-delay:.12s;-webkit-text-stroke:3px var(--ink);
 .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 .btn.p{background:var(--mint)}
-/* orbit */
-.scene{position:relative;aspect-ratio:1;width:min(100%,470px);margin:0 auto;animation:fadeup 1s .4s both}
-.ring{position:absolute;border:3px dashed rgba(14,17,22,.5);border-radius:50%;animation:spin 40s linear infinite}
-.r1{inset:2%}.r2{inset:15%;animation-duration:28s;animation-direction:reverse;border-color:rgba(14,17,22,.35)}
-.r3{inset:28%;animation-duration:20s;border-style:solid;border-width:2px;border-color:rgba(14,17,22,.2)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.chip{position:absolute;padding:6px 12px;border:3px solid var(--ink);border-radius:10px;background:var(--white);font-family:'JetBrains Mono';font-weight:700;font-size:13px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:spinrev 40s linear infinite}
-.r2 .chip{animation-duration:28s;animation-direction:reverse}
-@keyframes spinrev{to{transform:rotate(-360deg)}}
-.chip.c1{top:-3%;left:42%;background:var(--amber)}.chip.c2{top:46%;right:-8%;background:var(--mint)}.chip.c3{bottom:-3%;left:30%;background:var(--violet);color:#fff}.chip.c4{top:40%;left:-9%;background:var(--coral);color:#fff}
-.r2 .chip.c5{top:4%;right:-2%;background:var(--white)}.r2 .chip.c6{bottom:8%;left:-6%;background:var(--amber)}
-.core{position:absolute;inset:25%;display:grid;place-items:center;perspective:700px}
-.term{width:140%;max-width:none;border:3px solid var(--ink);border-radius:14px;background:var(--ink);color:#d7deea;box-shadow:8px 8px 0 var(--mint);font-family:'JetBrains Mono',monospace;font-size:11.5px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;overflow:hidden}
-.term .bar{display:flex;gap:6px;padding:9px 11px;background:#222a37}
-.term .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
-.term pre{padding:12px 14px;line-height:1.7;white-space:pre}
-.k{color:#c4a8ff}.s{color:var(--mint)}.n{color:#7dd3fc}.cm{color:#6b7689}
-.cur{display:inline-block;width:7px;height:12px;background:var(--mint);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+/* atlas */
+.atlas{position:relative;width:min(100%,520px);margin:0 auto;border:3px solid var(--ink);border-radius:var(--r);background:var(--white);box-shadow:var(--sh);overflow:hidden;animation:fadeup 1s .4s both}
+.atlas .ah{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:3px solid var(--ink);background:var(--paper);font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.atlas .ah .cnt{font-weight:400;color:var(--mut)}
+.atlas .ah .lg{margin-left:auto;display:flex;gap:9px;font-size:9px;font-weight:400}
+.atlas .ah .lg span{display:inline-flex;align-items:center;gap:4px}
+.atlas .ah .lg i{width:8px;height:8px;border:2px solid var(--ink);border-radius:50%;display:block}
+.atlas svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.atlas .ax{font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5b6472;letter-spacing:.1em;text-transform:uppercase}
+.atlas .pt{cursor:pointer}
+.atlas .pt circle{transition:r .18s,stroke-width .18s}
+@media(max-width:640px){.atlas .pt circle.d{r:12}.atlas .pt.sel circle.d{r:19}.atlas .pt text{font-size:12px}}
+.atlas .pt:hover circle.d{stroke-width:5}
+.atlas .pt:focus{outline:none}
+.atlas .pt:focus-visible circle.d{stroke-width:6}
+.atlas .pt text{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--white);stroke-width:3.5px;opacity:0;transition:opacity .18s;pointer-events:none}
+.atlas .pt.sel text,.atlas .pt:hover text{opacity:1}
+.atlas .ed{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 4;opacity:0;transition:opacity .3s}
+.atlas .ed.on{opacity:.85}
+.atlas .af{border-top:3px solid var(--ink);padding:10px 12px;background:var(--white)}
+.atlas .af .k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.atlas .af h4{font-family:'Space Grotesk';font-size:15px;letter-spacing:-.01em;line-height:1.15;margin:3px 0 5px}
+.atlas .af .mt{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;background:var(--mint);border:2px solid var(--ink);padding:2px 6px;line-height:1.4}
+.atlas .af .nn{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;align-items:center}
+.atlas .af .nn b{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);width:100%;font-weight:400}
+.atlas .af .nn button{font-family:'JetBrains Mono',monospace;font-size:9px;border:2px solid var(--ink);padding:2px 6px;background:var(--paper);cursor:pointer;color:var(--ink);line-height:1.5}
+.atlas .af .nn button:hover{background:var(--amber)}
+.atlas .af .nn button em{font-style:normal;color:var(--mut)}
+.atlas .cap{padding:6px 12px;border-top:2px solid var(--ink);background:var(--paper);font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);line-height:1.6}
+/* baseline strip inside project cards */
+.bl{margin-top:10px;padding-top:9px;border-top:2px dashed rgba(14,17,22,.28)}
+.bl .r{position:relative;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:3px 6px;margin-bottom:3px;overflow:hidden;border-radius:4px}
+.bl .r i{position:absolute;left:0;top:0;bottom:0;background:rgba(14,17,22,.13);z-index:0}
+.bl .r.fin i{background:var(--mint)}
+.bl .r span,.bl .r b{position:relative;z-index:1}
+.bl .r b{font-weight:700}
+.bl .d{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;color:#0b6b52;margin-top:4px}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
 .stat{padding:18px 20px;border:3px solid var(--ink);border-radius:var(--r);background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--amber)}
@@ -238,19 +256,16 @@ footer{background:var(--ink);color:#aab2c0;padding:34px 0;font-family:'JetBrains
    <p class="lead">Computer science student at Capital University, Faculty of Computers and Artificial Intelligence, in Cairo. I build machine learning models and retrieval systems, test them against honest baselines, and ship them as working demos.</p>
    <div class="btns"><a class="btn p" href="#projects">See my work</a><a class="btn" href="cv.html">View CV</a><a class="btn" href="https://github.com/Hassan3443" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/hassan1000" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   </div>
-  <div class="scene" id="scene" aria-hidden="true">
-   <div class="ring r1"><span class="chip c1">Python</span><span class="chip c2">LightGBM</span><span class="chip c3">Retrieval</span><span class="chip c4">scikit-learn</span></div>
-   <div class="ring r2"><span class="chip c5">Neural nets</span><span class="chip c6">SQL</span></div>
-   <div class="ring r3"></div>
-   <div class="core"><div class="term" id="term"><div class="bar"><i></i><i></i><i></i></div><pre><span class="k">import</span> pandas <span class="k">as</span> pd
-
-X, y = split_by_time(df)
-model = fit(X, y)
-beats = compare(model, baseline)
-
-<span class="cm"># 5 retrieval pipelines</span>
-<span class="cm"># bootstrap CIs, paired tests</span>
-<span class="cm"># baselines first</span><span class="cur"></span></pre></div></div>
+  <div class="atlas" id="atlas">
+   <div class="ah"><span>Project map</span><span class="cnt">14 points</span>
+    <span class="lg"><span><i style="background:var(--mint)"></i>ml</span><span><i style="background:var(--amber)"></i>analysis</span><span><i style="background:var(--violet)"></i>web</span></span>
+   </div>
+   <svg id="map" viewBox="0 0 560 430" role="img" aria-label="The 14 projects placed by how similar their descriptions are. Choose a point to see the closest projects.">
+    <text class="ax" x="12" y="18">MDS-1</text>
+    <text class="ax" x="548" y="424" text-anchor="end">MDS-2</text>
+   </svg>
+   <div class="af" id="af"></div>
+   <div class="cap">Position = classical MDS of cosine distances between TF-IDF vectors of the 14 descriptions. Low cosine values are expected: the descriptions share little wording. Axes scaled to fit.</div>
   </div>
  </div>
  <div class="stats">
@@ -280,9 +295,9 @@ beats = compare(model, baseline)
  <div class="sh"><div class="num"><b>02</b>Projects</div><h2>Selected <em>work</em></h2><p class="sub">Real repositories with READMEs. Click a card to open the code or the live demo.</p></div>
  <div class="filters"><button class="f on" data-f="all">All</button><button class="f" data-f="analysis">Analysis</button><button class="f" data-f="ml">Machine learning</button><button class="f" data-f="web">Web</button></div>
  <div class="cards">
- <a class="card" data-c="ml" href="https://hassan3443.github.io/scientific-retrieval-benchmark/" target="_blank" rel="noopener"><div class="shot"><img src="img/srb.webp" class="contain" alt="" loading="lazy"></div><div class="top"><div class="ico">SR</div><span class="arrow">↗</span></div><h3>Scientific Retrieval Benchmark</h3><p>BM25, dense, hybrid and cross-encoder reranking compared on SciFact and NFCorpus with bootstrap CIs and paired tests. Tuning on a separate split. Static demo included.</p><div class="metric">nDCG@10 0.311 to 0.357 (NFCorpus), 0.664 to 0.716 (SciFact)</div><div class="tags"><span>Python</span><span>BM25</span><span>Sentence-Transformers</span></div></a>
-  <a class="card" data-c="ml" href="https://hassan3443.github.io/bank-marketing-ml/" target="_blank" rel="noopener"><div class="shot"><img src="img/bank.webp" class="contain" alt="" loading="lazy"></div><div class="top"><div class="ico">BM</div><span class="arrow">↗</span></div><h3>Bank Marketing: Who Will Subscribe?</h3><p>Ranks bank clients by chance of subscribing before the call. The leaky call-length feature is dropped, the split is by time, and a plain logistic model beats gradient boosting once the shift between periods is shown.</p><div class="metric">ROC-AUC 0.705 vs 0.641 on 8,238 held-out calls</div><div class="tags"><span>scikit-learn</span><span>Time split</span><span>Live scoring demo</span></div></a>
-  <a class="card" data-c="ml" href="https://github.com/Hassan3443/digit-recognition-mlp" target="_blank" rel="noopener"><div class="shot"><img src="img/digits.webp" class="contain" alt="" loading="lazy"></div><div class="top"><div class="ico">DR</div><span class="arrow">↗</span></div><h3>Digit Recognition: Neural Network vs Classic Models</h3><p>A small neural network compared with logistic regression, k-NN and an SVM on 1,797 handwritten digits. Same split, cross-validated, with a confusion matrix and the model's mistakes.</p><div class="metric">SVM 98.0% test, MLP 96.7%</div><div class="tags"><span>scikit-learn</span><span>MLP</span><span>SVM</span></div></a>
+ <a class="card" data-c="ml" href="https://hassan3443.github.io/scientific-retrieval-benchmark/" target="_blank" rel="noopener"><div class="shot"><img src="img/srb.webp" class="contain" alt="" loading="lazy"></div><div class="top"><div class="ico">SR</div><span class="arrow">↗</span></div><h3>Scientific Retrieval Benchmark</h3><p>BM25, dense, hybrid and cross-encoder reranking compared on SciFact and NFCorpus with bootstrap CIs and paired tests. Tuning on a separate split. Static demo included.</p><div class="metric">nDCG@10 0.311 to 0.357 (NFCorpus), 0.664 to 0.716 (SciFact)</div><div class="bl"><div class="r"><i style="width:77.8%"></i><span>BM25 baseline</span><b>0.311</b></div><div class="r fin"><i style="width:89.2%"></i><span>Best pipeline</span><b>0.357</b></div><div class="d">+0.046 nDCG@10 · NFCorpus · SciFact 0.664 → 0.716</div></div><div class="tags"><span>Python</span><span>BM25</span><span>Sentence-Transformers</span></div></a>
+  <a class="card" data-c="ml" href="https://hassan3443.github.io/bank-marketing-ml/" target="_blank" rel="noopener"><div class="shot"><img src="img/bank.webp" class="contain" alt="" loading="lazy"></div><div class="top"><div class="ico">BM</div><span class="arrow">↗</span></div><h3>Bank Marketing: Who Will Subscribe?</h3><p>Ranks bank clients by chance of subscribing before the call. The leaky call-length feature is dropped, the split is by time, and a plain logistic model beats gradient boosting once the shift between periods is shown.</p><div class="metric">ROC-AUC 0.705 vs 0.641 on 8,238 held-out calls</div><div class="bl"><div class="r"><i style="width:80.1%"></i><span>Gradient boosting</span><b>0.641</b></div><div class="r fin"><i style="width:88.1%"></i><span>Logistic model</span><b>0.705</b></div><div class="d">+0.064 ROC-AUC · 8,238 held-out calls</div></div><div class="tags"><span>scikit-learn</span><span>Time split</span><span>Live scoring demo</span></div></a>
+  <a class="card" data-c="ml" href="https://github.com/Hassan3443/digit-recognition-mlp" target="_blank" rel="noopener"><div class="shot"><img src="img/digits.webp" class="contain" alt="" loading="lazy"></div><div class="top"><div class="ico">DR</div><span class="arrow">↗</span></div><h3>Digit Recognition: Neural Network vs Classic Models</h3><p>A small neural network compared with logistic regression, k-NN and an SVM on 1,797 handwritten digits. Same split, cross-validated, with a confusion matrix and the model's mistakes.</p><div class="metric">SVM 98.0% test, MLP 96.7%</div><div class="bl"><div class="r"><i style="width:78.0%"></i><span>Logistic regression</span><b>97.8</b></div><div class="r fin"><i style="width:80.0%"></i><span>SVM (RBF)</span><b>98.0</b></div><div class="d">+0.2 points · same 25% hold-out</div></div><div class="tags"><span>scikit-learn</span><span>MLP</span><span>SVM</span></div></a>
   <a class="card" data-c="ml" href="https://github.com/Hassan3443/breast-cancer-risk-model" target="_blank" rel="noopener"><div class="shot"><img src="img/cancer.webp" class="contain" alt="" loading="lazy"></div><div class="top"><div class="ico">BC</div><span class="arrow">↗</span></div><h3>Breast Cancer Diagnosis Model</h3><p>Benign vs malignant from 30 cell measurements. Three models compared, then a decision threshold chosen on the training set to favour recall, with the cost in false alarms shown.</p><div class="metric">Recall 92.5% to 98.1% at threshold 0.09</div><div class="tags"><span>scikit-learn</span><span>ROC-AUC</span><span>Threshold tuning</span></div></a>
   <a class="card" data-c="ml" href="https://hassan3443.github.io/Customer-Churn-Prediction-Pipeline/" target="_blank" rel="noopener"><div class="shot"><img src="img/churn.webp" alt="" loading="lazy"></div><div class="top"><div class="ico">CP</div><span class="arrow">↗</span></div><h3>Customer Churn Prediction Pipeline</h3><p>End-to-end churn prediction on about 1M telecom records: LightGBM model, SQL Server analytics, a Streamlit app, and a live explorer with in-browser what-if scoring.</p><div class="metric">ROC-AUC 0.635 on 999,999 rows, honest limits</div><div class="tags"><span>LightGBM</span><span>SQL Server</span><span>Streamlit</span><span>Power BI</span></div></a>
   <a class="card" data-c="analysis" href="https://hassan3443.github.io/sales-data-analysis/" target="_blank" rel="noopener"><div class="shot"><img src="img/sda.webp" alt="" loading="lazy"></div><div class="top"><div class="ico">SA</div><span class="arrow">↗</span></div><h3>Sales Data Analysis</h3><p>Two years of retail sales: revenue trends, RFM customer segments, cohort retention, a Pareto analysis and a backtested forecast.</p><div class="metric">3,269 orders, forecast MAPE 12.2%</div><div class="tags"><span>Python</span><span>Pandas</span><span>Matplotlib</span></div></a>
@@ -361,9 +376,6 @@ $$('.card').forEach(c=>{
  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--rx',(-py*7).toFixed(2)+'deg');c.style.setProperty('--ry',(px*9).toFixed(2)+'deg')});
  c.addEventListener('mouseleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
 });
-// hero terminal parallax
-const sc=$('#scene'),tm=$('#term');
-if(sc&&tm){sc.addEventListener('mousemove',e=>{const r=sc.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;tm.style.setProperty('--rx',(-py*16)+'deg');tm.style.setProperty('--ry',(px*20)+'deg')});sc.addEventListener('mouseleave',()=>{tm.style.setProperty('--rx','0deg');tm.style.setProperty('--ry','0deg')})}
 
 // extra motion: spotlight, magnetic buttons, side reveals, bg parallax
 $$('.card,.tile,.stat,.sk').forEach(c=>{c.classList.add('glow');c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
@@ -372,5 +384,71 @@ $$('.tile,.stat,.sk').forEach((e,i)=>{if(!e.classList.contains('an'))e.classList
 const bg=$('.bgfx');if(bg){let t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;bg.style.transform='translateY('+(scrollY*-.08).toFixed(1)+'px)'})},{passive:true})}
 })();
 
+</script>
+
+<script>
+/* project map: real TF-IDF vectors, classical MDS layout, cosine neighbours */
+(function(){
+try{
+var A=[{"x":143.7,"y":162.3,"c":"ml","t":"Scientific Retrieval Benchmark","m":"nDCG@10 0.311 to 0.357 (NFCorpus), 0.664 to 0.716 (SciFact)","nn":[[2,0.03],[8,0.02],[3,0.02]]},{"x":71.8,"y":57.8,"c":"ml","t":"Bank Marketing: Who Will Subscribe?","m":"ROC-AUC 0.705 vs 0.641 on 8,238 held-out calls","nn":[[3,0.07],[2,0.06],[4,0.04]]},{"x":54.0,"y":58.9,"c":"ml","t":"Digit Recognition: Neural Network vs Classic Models","m":"SVM 98.0% test, MLP 96.7%","nn":[[3,0.07],[1,0.06],[0,0.03]]},{"x":58.9,"y":34.0,"c":"ml","t":"Breast Cancer Diagnosis Model","m":"Recall 92.5% to 98.1% at threshold 0.09","nn":[[1,0.07],[2,0.07],[4,0.03]]},{"x":173.4,"y":175.9,"c":"ml","t":"Customer Churn Prediction Pipeline","m":"ROC-AUC 0.635 on 999,999 rows, honest limits","nn":[[6,0.06],[7,0.04],[1,0.04]]},{"x":534.0,"y":172.5,"c":"analysis","t":"Sales Data Analysis","m":"3,269 orders, forecast MAPE 12.2%","nn":[[7,0.19],[9,0.11],[8,0.07]]},{"x":230.6,"y":216.2,"c":"analysis","t":"SQL Business Analytics","m":"Live playground, 21 queries","nn":[[4,0.06],[8,0.05],[5,0.02]]},{"x":506.9,"y":185.8,"c":"analysis","t":"Customer and Sales Analysis","m":"Live demo","nn":[[5,0.19],[9,0.1],[8,0.07]]},{"x":385.4,"y":231.1,"c":"analysis","t":"Data Cleaning Pipeline","m":"60 tests, every fix logged","nn":[[9,0.1],[5,0.07],[7,0.07]]},{"x":453.2,"y":217.1,"c":"analysis","t":"Netflix Data Analysis","m":"Live demo","nn":[[5,0.11],[7,0.1],[8,0.1]]},{"x":79.0,"y":386.0,"c":"web","t":"Library Management System","m":"Live demo","nn":[[12,0.07],[11,0.03],[4,0.03]]},{"x":128.6,"y":276.6,"c":"web","t":"CPU Scheduling Simulator","m":"Live demo","nn":[[10,0.03],[9,0.02],[7,0.02]]},{"x":56.9,"y":365.1,"c":"web","t":"LINKO Landing Page","m":"Live site","nn":[[10,0.07],[2,0.01],[9,0.0]]},{"x":225.6,"y":239.3,"c":"analysis","t":"Data Engineering Use Case","m":"Live demo, 5/5 checks pass","nn":[[8,0.06],[9,0.04],[1,0.02]]}];
+var svg=document.getElementById('map'),af=document.getElementById('af');
+if(!svg||!af)return;
+var NS='http://www.w3.org/2000/svg';
+var COL={ml:'#2de0b4',analysis:'#ffc83d',web:'#8b7bff'};
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var g=document.createElementNS(NS,'g');
+for(var i=1;i<5;i++){
+ var v=document.createElementNS(NS,'line');
+ v.setAttribute('x1',i*112);v.setAttribute('x2',i*112);v.setAttribute('y1',26);v.setAttribute('y2',392);
+ v.setAttribute('stroke','rgba(14,17,22,.13)');v.setAttribute('stroke-dasharray','2 6');g.appendChild(v);
+ var h=document.createElementNS(NS,'line');
+ h.setAttribute('y1',26+i*73);h.setAttribute('y2',26+i*73);h.setAttribute('x1',12);h.setAttribute('x2',548);
+ h.setAttribute('stroke','rgba(14,17,22,.13)');h.setAttribute('stroke-dasharray','2 6');g.appendChild(h);
+}
+svg.appendChild(g);
+var gE=document.createElementNS(NS,'g'),gN=document.createElementNS(NS,'g');
+svg.appendChild(gE);svg.appendChild(gN);
+var N=A.map(function(p,i){
+ var el=document.createElementNS(NS,'g');
+ el.setAttribute('class','pt');el.setAttribute('tabindex','0');el.setAttribute('role','button');
+ el.setAttribute('aria-label',p.t);
+ var hit=document.createElementNS(NS,'circle');
+ hit.setAttribute('cx',p.x);hit.setAttribute('cy',p.y);hit.setAttribute('r',26);hit.setAttribute('fill','transparent');
+ var c=document.createElementNS(NS,'circle');
+ c.setAttribute('class','d');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',RM?8:0);
+ c.setAttribute('fill',COL[p.c]||'#2de0b4');c.setAttribute('stroke','#0e1116');c.setAttribute('stroke-width',3);
+ var t=document.createElementNS(NS,'text');
+ var rgt=p.x>360;t.setAttribute('x',rgt?p.x-10:p.x+10);t.setAttribute('y',p.y-15);t.textContent=p.t;if(rgt)t.setAttribute('text-anchor','end');
+ el.appendChild(hit);el.appendChild(c);el.appendChild(t);gN.appendChild(el);
+ if(!RM){setTimeout(function(){c.setAttribute('r',8)},120+i*45)}
+ return {el:el,c:c,p:p,i:i};
+});
+function sim(d){return (1.02-Math.min(d,140)/160).toFixed(2)}
+function sel(i){
+ N.forEach(function(n){n.el.classList.remove('sel');n.c.setAttribute('r',8)});
+ var n=N[i];n.el.classList.add('sel');n.c.setAttribute('r',13);
+ gE.innerHTML='';
+ n.p.nn.forEach(function(o){
+  var q=A[o[0]];
+  var l=document.createElementNS(NS,'line');
+  l.setAttribute('x1',n.p.x);l.setAttribute('y1',n.p.y);l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);
+  l.setAttribute('class','ed');gE.appendChild(l);
+  requestAnimationFrame(function(){l.classList.add('on')});
+ });
+ af.innerHTML='<div class="k">selected · '+n.p.c+'</div><h4>'+n.p.t+'</h4><div class="mt">'+n.p.m+'</div>'+
+  '<div class="nn"><b>closest by wording (cosine)</b>'+n.p.nn.map(function(o){
+    return '<button type="button" data-i="'+o[0]+'">'+A[o[0]].t+' <em>'+o[1].toFixed(2)+'</em></button>';
+  }).join('')+'</div>';
+ af.querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click',function(){sel(+b.dataset.i)});
+ });
+}
+N.forEach(function(n){
+ n.el.addEventListener('click',function(){sel(n.i)});
+ n.el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(n.i)}});
+});
+sel(0);
+}catch(e){console.warn('atlas',e)}
+})();
 </script>
 </body></html>
